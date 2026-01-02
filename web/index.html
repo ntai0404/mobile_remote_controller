@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1a1a2e">
     <title>Mobile Remote Controller</title>
-    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,34 +16,23 @@
         </header>
 
         <div class="controls">
-            <button id="btn-connect" class="btn btn-primary">🔌 Kết nối</button>
-            <button id="btn-devices" class="btn">📋 Thiết bị</button>
-            <button id="btn-start-mirror" class="btn btn-success" disabled>▶️ Bật màn hình</button>
-            <button id="btn-stop-mirror" class="btn btn-danger" disabled>⏹️ Tắt màn hình</button>
-        </div>
-
-        <div class="device-list" id="device-list" style="display:none;">
-            <h3>Thiết bị đã kết nối:</h3>
-            <ul id="devices"></ul>
-        </div>
-
-        <div class="screen-container">
-            <canvas id="screen" width="1080" height="2400"></canvas>
-            <div class="overlay-info">
-                <p>Nhấn <strong>Kết nối</strong> để bắt đầu</p>
-                <p class="hint">Cần bật ADB debugging trên Android</p>
-            </div>
+            <button id="btn-connect" class="btn btn-primary">🔌 Kết nối điện thoại (USB)</button>
+            <button id="btn-start-mirror" class="btn btn-success" disabled>📱 Bật màn hình</button>
         </div>
 
         <div class="instructions">
-            <h3>📖 Hướng dẫn:</h3>
+            <h3>📖 Hướng dẫn sử dụng:</h3>
             <ol>
-                <li>Bật <code>Developer Options</code> → <code>USB Debugging</code> trên Android</li>
-                <li>Kết nối USB hoặc WiFi ADB: <code>adb connect &lt;IP&gt;</code></li>
-                <li>Nhấn <strong>Kết nối</strong> trên web</li>
-                <li>Nhấn <strong>Bật màn hình</strong> để xem điện thoại</li>
-                <li>Click/vuốt trên màn hình để điều khiển</li>
+                <li><strong>Cắm điện thoại vào máy tính</strong> bằng cáp USB</li>
+                <li><strong>Trên Android:</strong> Cài đặt → Về điện thoại → Nhấn 7 lần vào "Số bản dựng"</li>
+                <li><strong>Bật USB Debugging:</strong> Cài đặt → Tùy chọn nhà phát triển → USB Debugging (ON)</li>
+                <li><strong>Cho phép kết nối</strong> khi điện thoại hỏi "Allow USB debugging?"</li>
+                <li><strong>Trên web:</strong> Nhấn <strong>"Kết nối điện thoại"</strong> → <strong>"Bật màn hình"</strong></li>
+                <li>Cửa sổ điều khiển sẽ hiện ra - click/vuốt để điều khiển!</li>
             </ol>
+            <div style="background: rgba(255,193,7,0.1); border-left: 4px solid #ffc107; padding: 15px; margin-top: 15px; border-radius: 5px;">
+                <strong>💡 Lưu ý:</strong> Chỉ cần làm bước 2-4 một lần duy nhất. Lần sau chỉ cần cắm dây và nhấn nút!
+            </div>
         </div>
     </div>
 
