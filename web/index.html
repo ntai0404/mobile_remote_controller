@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Mobile Remote Controller</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 Remote Controller</h1>
+            <div class="status" id="status">
+                <span class="dot"></span> Disconnected
+            </div>
+        </header>
+
+        <div class="controls">
+            <button id="btn-connect" class="btn btn-primary">🔌 Kết nối</button>
+            <button id="btn-devices" class="btn">📋 Thiết bị</button>
+            <button id="btn-start-mirror" class="btn btn-success" disabled>▶️ Bật màn hình</button>
+            <button id="btn-stop-mirror" class="btn btn-danger" disabled>⏹️ Tắt màn hình</button>
+        </div>
+
+        <div class="device-list" id="device-list" style="display:none;">
+            <h3>Thiết bị đã kết nối:</h3>
+            <ul id="devices"></ul>
+        </div>
+
+        <div class="screen-container">
+            <canvas id="screen" width="1080" height="2400"></canvas>
+            <div class="overlay-info">
+                <p>Nhấn <strong>Kết nối</strong> để bắt đầu</p>
+                <p class="hint">Cần bật ADB debugging trên Android</p>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📖 Hướng dẫn:</h3>
+            <ol>
+                <li>Bật <code>Developer Options</code> → <code>USB Debugging</code> trên Android</li>
+                <li>Kết nối USB hoặc WiFi ADB: <code>adb connect &lt;IP&gt;</code></li>
+                <li>Nhấn <strong>Kết nối</strong> trên web</li>
+                <li>Nhấn <strong>Bật màn hình</strong> để xem điện thoại</li>
+                <li>Click/vuốt trên màn hình để điều khiển</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
